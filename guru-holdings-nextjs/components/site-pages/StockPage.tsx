@@ -30,7 +30,7 @@ import { getStockChartData } from '@/lib/sec13f-lite';
 import { localizedPath, translate, type Locale, type MessageKey } from '@/lib/i18n/site';
 import { getSignalsByCompanyId } from '@/lib/signals';
 import { getStockByCompanyId, getStockSlug, stockPath } from '@/lib/stock-routes';
-import { getStockDescription } from '@/lib/stock-profiles';
+import { getMarketDataSymbol, getStockDescription } from '@/lib/stock-profiles';
 
 type Stock = typeof snapshot.stocks[number];
 
@@ -86,7 +86,10 @@ export function getStockStaticParams() {
   ]);
 
   return snapshot.stocks
-    .filter((stock) => priorityIds.has(stock.companyId))
+    .filter((stock) => priorityIds.has(stock.companyId) || (
+      !getMarketDataSymbol(stock.companyId) &&
+      stock.quarters.some((quarter) => quarter.eventCount > 0)
+    ))
     .map((stock) => ({ companyId: getStockSlug(stock.companyId) }));
 }
 
