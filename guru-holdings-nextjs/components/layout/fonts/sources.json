@@ -1,0 +1,52 @@
+{
+  "sourceRepository": "https://github.com/google/fonts",
+  "sourceCommit": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "files": [
+    {
+      "file": "fraunces.woff2",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+      "sourceSha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+      "sha256": "21d90924989053bde4272729868c5be0a364da7f20210fa9988f62657397af7d",
+      "bytes": 59876,
+      "pinnedAxes": {
+        "opsz": 9.0,
+        "SOFT": 0.0,
+        "WONK": 1.0
+      }
+    },
+    {
+      "file": "ibm-plex-sans.woff2",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf",
+      "sourceSha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+      "sha256": "e9d718ea4da7fd4aab5701b6449e677a40cf8d1b1149e34087c79fdbdda66e68",
+      "bytes": 153408,
+      "pinnedAxes": {
+        "wdth": 100.0
+      }
+    },
+    {
+      "file": "ibm-plex-mono-400.woff2",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+      "sourceSha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+      "sha256": "098990933bcf8504bd296e326805fd5fa27b896497d5b79d698024e5847de89a",
+      "bytes": 39104,
+      "pinnedAxes": {}
+    },
+    {
+      "file": "ibm-plex-mono-500.woff2",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ibmplexmono/IBMPlexMono-Medium.ttf",
+      "sourceSha256": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755",
+      "sha256": "8123490fd7166f626a33aefaaaeec3efc40acf9c07e46cd00469982658759c47",
+      "bytes": 40172,
+      "pinnedAxes": {}
+    },
+    {
+      "file": "ibm-plex-mono-600.woff2",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf",
+      "sourceSha256": "d3c38e55c78f5b0f28009fddba4834ec503278936a5986032424c9bd2d23aa46",
+      "sha256": "4b82d8edc35dc1fddb81e8ae28f96f7857c8c9ebd8eb8242bcc925ca6ecd897d",
+      "bytes": 41104,
+      "pinnedAxes": {}
+    }
+  ]
+}
