@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { localizedPath, translate, type Locale } from '@/lib/i18n/site';
 import { getViewFormatters } from '@/lib/sec13f-view';
+import { MarketPrices, type MarketSnapshot } from './MarketPrices';
 
 type Manager = { id: string; name: string; short: string; filed: string };
 type Change = { id: string; action: string; delta: number; previous: number };
@@ -21,14 +22,17 @@ function sides(move: Move) {
   };
 }
 
-export function SharedMoves({ locale, managers, moves }: {
+export function SharedMoves({ locale, managers, moves, market }: {
   locale: Locale;
   managers: Manager[];
   moves: Move[];
+  market?: MarketSnapshot;
 }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [view, setView] = useState<Category | 'all'>('all');
   const [limit, setLimit] = useState(pageSize);
+  // Keep price markup out of the initial HTML. The snapshot is already local.
+  const [showPrices, setShowPrices] = useState(false);
   const { changeName, formatSignedNumber, formatNumber, formatPercent } = getViewFormatters(locale);
   const names = new Map(managers.map(manager => [manager.id, manager.short]));
   const fullNames = new Map(managers.map(manager => [manager.id, manager.name]));
@@ -122,6 +126,9 @@ export function SharedMoves({ locale, managers, moves }: {
           const tone = (n: number) => n > 0 ? 'text-emerald-700' : n < 0 ? 'text-red-700' : 'text-slate-700';
           return (
             <details key={move.id} data-consensus-company={move.id}
+              onToggle={showPrices ? undefined : event => {
+                if (event.currentTarget.open) setShowPrices(true);
+              }}
               data-consensus-category={category} data-analytics-signal={`shared_${category}`}
               data-analytics-entity={move.id} className="group">
               <summary className="grid cursor-pointer list-none grid-cols-[1.2fr_1fr_1rem] items-center gap-x-2 gap-y-3 px-3 py-4 marker:content-none hover:bg-stone-50 group-open:bg-slate-50 lg:grid-cols-[1.2fr_1fr_0.9fr_1.7fr_1rem] lg:gap-5 lg:px-4">
@@ -184,6 +191,9 @@ export function SharedMoves({ locale, managers, moves }: {
                   <span>{translate(locale, 'home.totals')}　{formatNumber(previous)} → {formatNumber(previous + net)}</span>
                   <span>{translate(locale, 'home.net')}　{formatSignedNumber(net)}</span>
                 </div>
+                {market && showPrices && (
+                  <MarketPrices market={market} company={move.id} locale={locale} />
+                )}
                 <div className="hidden grid-cols-[minmax(0,1fr)_8rem_8rem_8rem_9rem] gap-3 pb-2 text-right text-xs text-muted-foreground md:grid">
                   <span className="text-left">{translate(locale, 'common.managers')}</span>
                   <span>{translate(locale, 'common.filingDate')}</span>
@@ -191,7 +201,7 @@ export function SharedMoves({ locale, managers, moves }: {
                   <span>{translate(locale, 'home.pct')}</span>
                   <span>{translate(locale, 'common.shareChange')}</span>
                 </div>
-                {[...groups.increase, ...groups.decrease, ...groups.flat].map(change => (
+                {[...groups.increase, ...groups.decrease].map(change => (
                   <div key={change.id} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-2 gap-y-1 border-t border-slate-200 py-2 text-right text-sm md:grid-cols-[minmax(0,1fr)_8rem_8rem_8rem_9rem] md:gap-3">
                     <Link prefetch={false} href={localizedPath(locale, '/live-13f/' + change.id)}
                       className="col-span-2 text-left text-primary underline underline-offset-4 md:col-span-1">{fullNames.get(change.id)}</Link>

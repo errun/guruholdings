@@ -1,0 +1,970 @@
+{
+  "quarter": "2026Q3",
+  "quotes": {
+    "144285103": [
+      {
+        "symbol": "CRS",
+        "low": 380.13,
+        "high": 625.99,
+        "estimate": 500.105985,
+        "source": "yahoo"
+      }
+    ],
+    "199908104": [
+      {
+        "symbol": "FIX",
+        "low": 1491.24,
+        "high": 1935.58,
+        "estimate": 1684.526671,
+        "source": "yahoo"
+      }
+    ],
+    "235851102": [
+      {
+        "symbol": "DHR",
+        "low": 165.75,
+        "high": 228.38,
+        "estimate": 202.188957
+      }
+    ],
+    "244199105": [
+      {
+        "symbol": "DE",
+        "low": 576.45,
+        "high": 721.22,
+        "estimate": 640.517473,
+        "source": "yahoo"
+      }
+    ],
+    "247361702": [
+      {
+        "symbol": "DAL",
+        "low": 75.99,
+        "high": 95.68,
+        "estimate": 84.520877,
+        "source": "yahoo"
+      }
+    ],
+    "343412102": [
+      {
+        "symbol": "FLR",
+        "low": 46.77,
+        "high": 58.35,
+        "estimate": 52.358926,
+        "source": "yahoo"
+      }
+    ],
+    "438516205": [
+      {
+        "symbol": "HON",
+        "low": 196.98,
+        "high": 252,
+        "estimate": 224.021541,
+        "source": "yahoo"
+      }
+    ],
+    "452327109": [
+      {
+        "symbol": "ILMN",
+        "low": 175.6,
+        "high": 280.17,
+        "estimate": 219.803658,
+        "source": "yahoo"
+      }
+    ],
+    "458140100": [
+      {
+        "symbol": "INTC",
+        "low": 81.79,
+        "high": 135.74,
+        "estimate": 102.280608
+      }
+    ],
+    "459506101": [
+      {
+        "symbol": "IFF",
+        "low": 72.11,
+        "high": 89.32,
+        "estimate": 82.355871,
+        "source": "yahoo"
+      }
+    ],
+    "466313103": [
+      {
+        "symbol": "JBL",
+        "low": 284.39,
+        "high": 379.19,
+        "estimate": 317.273585
+      }
+    ],
+    "482480100": [
+      {
+        "symbol": "KLAC",
+        "low": 165.89,
+        "high": 290.84,
+        "estimate": 198.729741,
+        "source": "yahoo"
+      }
+    ],
+    "501044101": [
+      {
+        "symbol": "KR",
+        "low": 54.15,
+        "high": 62.55,
+        "estimate": 58.325959,
+        "source": "yahoo"
+      }
+    ],
+    "502431109": [
+      {
+        "symbol": "LHX",
+        "low": 234.01,
+        "high": 308.89,
+        "estimate": 270.02935,
+        "source": "yahoo"
+      }
+    ],
+    "512807306": [
+      {
+        "symbol": "LRCX",
+        "low": 250.5,
+        "high": 415.49,
+        "estimate": 312.340804,
+        "source": "yahoo"
+      }
+    ],
+    "526057104": [
+      {
+        "symbol": "LEN",
+        "low": 75.7,
+        "high": 90.85,
+        "estimate": 82.878687
+      }
+    ],
+    "532457108": [
+      {
+        "symbol": "LLY",
+        "low": 1109.15,
+        "high": 1292.65,
+        "estimate": 1180.342806
+      }
+    ],
+    "533900106": [
+      {
+        "symbol": "LECO",
+        "low": 243.12,
+        "high": 292.63,
+        "estimate": 267.22068,
+        "source": "yahoo"
+      }
+    ],
+    "539830109": [
+      {
+        "symbol": "LMT",
+        "low": 487.15,
+        "high": 612.75,
+        "estimate": 549.91194,
+        "source": "yahoo"
+      }
+    ],
+    "573874104": [
+      {
+        "symbol": "MRVL",
+        "low": 162.9,
+        "high": 292.5,
+        "estimate": 222.99379,
+        "source": "yahoo"
+      }
+    ],
+    "576323109": [
+      {
+        "symbol": "MTZ",
+        "low": 203.38,
+        "high": 410.46,
+        "estimate": 273.662716,
+        "source": "yahoo"
+      }
+    ],
+    "595112103": [
+      {
+        "symbol": "MU",
+        "low": 737.88,
+        "high": 1108.72,
+        "estimate": 936.168523,
+        "source": "yahoo"
+      }
+    ],
+    "609839105": [
+      {
+        "symbol": "MPWR",
+        "low": 1133.83,
+        "high": 1568.21,
+        "estimate": 1310.41297
+      }
+    ],
+    "632307104": [
+      {
+        "symbol": "NTRA",
+        "low": 248.028,
+        "high": 427.468,
+        "estimate": 322.044337,
+        "source": "yahoo"
+      }
+    ],
+    "670346105": [
+      {
+        "symbol": "NUE",
+        "low": 214.61,
+        "high": 280.11,
+        "estimate": 249.530554,
+        "source": "yahoo"
+      }
+    ],
+    "679295105": [
+      {
+        "symbol": "OKTA",
+        "low": 127.6,
+        "high": 212.5,
+        "estimate": 162.600815
+      }
+    ],
+    "707569109": [
+      {
+        "symbol": "PENN",
+        "low": 14.39,
+        "high": 22.09,
+        "estimate": 18.595535,
+        "source": "yahoo"
+      }
+    ],
+    "722304102": [
+      {
+        "symbol": "PDD",
+        "low": 76.63,
+        "high": 93.19,
+        "estimate": 84.032152
+      }
+    ],
+    "781154109": [
+      {
+        "symbol": "RBRK",
+        "low": 67.31,
+        "high": 116.75,
+        "estimate": 93.489716
+      }
+    ],
+    "833445109": [
+      {
+        "symbol": "SNOW",
+        "low": 253,
+        "high": 384.56,
+        "estimate": 310.45823,
+        "source": "yahoo"
+      }
+    ],
+    "852234103": [
+      {
+        "symbol": "XYZ",
+        "low": 72.865,
+        "high": 86.92,
+        "estimate": 79.658171
+      }
+    ],
+    "871607107": [
+      {
+        "symbol": "SNPS",
+        "low": 362.55,
+        "high": 464.98,
+        "estimate": 406.099337,
+        "source": "yahoo"
+      }
+    ],
+    "871829107": [
+      {
+        "symbol": "SYY",
+        "low": 77,
+        "high": 86.65,
+        "estimate": 81.811802,
+        "source": "yahoo"
+      }
+    ],
+    "874039100": [
+      {
+        "symbol": "TSM",
+        "low": 372.72,
+        "high": 468.51,
+        "estimate": 421.637342
+      }
+    ],
+    "880770102": [
+      {
+        "symbol": "TER",
+        "low": 296.82,
+        "high": 463.66,
+        "estimate": 365.570777,
+        "source": "yahoo"
+      }
+    ],
+    "882508104": [
+      {
+        "symbol": "TXN",
+        "low": 248.13,
+        "high": 315.34,
+        "estimate": 277.627729,
+        "source": "yahoo"
+      }
+    ],
+    "888787108": [
+      {
+        "symbol": "TOST",
+        "low": 27.92,
+        "high": 37.2,
+        "estimate": 32.115559
+      }
+    ],
+    "893641100": [
+      {
+        "symbol": "TDG",
+        "low": 1071.25,
+        "high": 1359.99,
+        "estimate": 1199.978396,
+        "source": "yahoo"
+      }
+    ],
+    "907818108": [
+      {
+        "symbol": "UNP",
+        "low": 268.26,
+        "high": 315.99,
+        "estimate": 291.253751,
+        "source": "yahoo"
+      }
+    ],
+    "alphabet": [
+      {
+        "symbol": "GOOGL",
+        "low": 314.9,
+        "high": 384.48,
+        "estimate": 346.775661
+      },
+      {
+        "symbol": "GOOG",
+        "low": 314.89,
+        "high": 381.81,
+        "estimate": 344.522926
+      }
+    ],
+    "30303M102": [
+      {
+        "symbol": "META",
+        "low": 524.49,
+        "high": 779.819,
+        "estimate": 634.064517
+      }
+    ],
+    "nvidia": [
+      {
+        "symbol": "NVDA",
+        "low": 190.01,
+        "high": 234.76,
+        "estimate": 214.020089
+      }
+    ],
+    "microsoft": [
+      {
+        "symbol": "MSFT",
+        "low": 373.35,
+        "high": 519.83,
+        "estimate": 456.33957
+      }
+    ],
+    "01609W102": [
+      {
+        "symbol": "BABA",
+        "low": 95.19,
+        "high": 132.57,
+        "estimate": 116.219485
+      }
+    ],
+    "58733R102": [
+      {
+        "symbol": "MELI",
+        "low": 1685.55,
+        "high": 2066,
+        "estimate": 1847.824059
+      }
+    ],
+    "84615Q103": [
+      {
+        "symbol": "SPCX",
+        "low": 104.83,
+        "high": 171.74,
+        "estimate": 138.433579
+      }
+    ],
+    "M8769Q102": [
+      {
+        "symbol": "TEVA",
+        "low": 29.6,
+        "high": 40.79,
+        "estimate": 35.863683
+      }
+    ],
+    "88160R101": [
+      {
+        "symbol": "TSLA",
+        "low": 297.38,
+        "high": 432.86,
+        "estimate": 357.40182
+      }
+    ],
+    "L8681T102": [
+      {
+        "symbol": "SPOT",
+        "low": 456,
+        "high": 576,
+        "estimate": 507.708198
+      }
+    ],
+    "15675D103": [
+      {
+        "symbol": "CBRS",
+        "low": 162.35,
+        "high": 265.63,
+        "estimate": 204.545668
+      }
+    ],
+    "92826C839": [
+      {
+        "symbol": "V",
+        "low": 340.98,
+        "high": 385.57,
+        "estimate": 364.868969
+      }
+    ],
+    "45866F104": [
+      {
+        "symbol": "ICE",
+        "low": 123.61,
+        "high": 164.66,
+        "estimate": 150.192864
+      }
+    ],
+    "57636Q104": [
+      {
+        "symbol": "MA",
+        "low": 513.42,
+        "high": 601.23,
+        "estimate": 561.892291
+      }
+    ],
+    "T19377109": [
+      {
+        "symbol": "BSP",
+        "low": 30.11,
+        "high": 58.94,
+        "estimate": 38.532783
+      }
+    ],
+    "43849R105": [
+      {
+        "symbol": "HONA",
+        "low": 149.19,
+        "high": 266.62,
+        "estimate": 179.74903
+      }
+    ],
+    "11135F101": [
+      {
+        "symbol": "AVGO",
+        "low": 335.815,
+        "high": 432.73,
+        "estimate": 373.491341
+      }
+    ],
+    "82982L103": [
+      {
+        "symbol": "SITE",
+        "low": 86.2,
+        "high": 116.27,
+        "estimate": 97.325824
+      }
+    ],
+    "Y2573F102": [
+      {
+        "symbol": "FLEX",
+        "low": 99.5,
+        "high": 157.415,
+        "estimate": 118.371095
+      }
+    ],
+    "74762E102": [
+      {
+        "symbol": "PWR",
+        "low": 554.12,
+        "high": 724.8,
+        "estimate": 645.23864
+      }
+    ],
+    "G0750C108": [
+      {
+        "symbol": "AXTA",
+        "low": 31.52,
+        "high": 38.61,
+        "estimate": 34.414063
+      }
+    ],
+    "20030N101": [
+      {
+        "symbol": "CMCSA",
+        "low": 21.28,
+        "high": 27.35,
+        "estimate": 24.120458
+      }
+    ],
+    "92556V106": [
+      {
+        "symbol": "VTRS",
+        "low": 15.88,
+        "high": 18.43,
+        "estimate": 16.900077
+      }
+    ],
+    "80810D103": [
+      {
+        "symbol": "SDGR",
+        "low": 14.61,
+        "high": 32.45,
+        "estimate": 22.487211
+      }
+    ],
+    "69331C108": [
+      {
+        "symbol": "PCG",
+        "low": 11.765,
+        "high": 18.44,
+        "estimate": 15.204826
+      }
+    ],
+    "95082P105": [
+      {
+        "symbol": "WCC",
+        "low": 299.64,
+        "high": 385.37,
+        "estimate": 341.20262
+      }
+    ],
+    "75629V104": [
+      {
+        "symbol": "RXRX",
+        "low": 2.84,
+        "high": 4.29,
+        "estimate": 3.463168
+      }
+    ],
+    "090572207": [
+      {
+        "symbol": "BIO",
+        "low": 281.79,
+        "high": 396.23,
+        "estimate": 347.735741
+      }
+    ],
+    "90353T100": [
+      {
+        "symbol": "UBER",
+        "low": 65.41,
+        "high": 82.365,
+        "estimate": 72.722731
+      }
+    ],
+    "G25508105": [
+      {
+        "symbol": "CRH",
+        "low": 82.17,
+        "high": 109.21,
+        "estimate": 94.624837
+      }
+    ],
+    "26142V105": [
+      {
+        "symbol": "DKNG",
+        "low": 18.95,
+        "high": 27.52,
+        "estimate": 23.69981
+      }
+    ],
+    "64110L106": [
+      {
+        "symbol": "NFLX",
+        "low": 65.08,
+        "high": 83.6,
+        "estimate": 74.22861
+      }
+    ],
+    "23804L103": [
+      {
+        "symbol": "DDOG",
+        "low": 203.24,
+        "high": 292.72,
+        "estimate": 247.519567
+      }
+    ],
+    "25809K105": [
+      {
+        "symbol": "DASH",
+        "low": 166.58,
+        "high": 238.828,
+        "estimate": 201.81601,
+        "source": "yahoo"
+      }
+    ],
+    "70450C101": [
+      {
+        "symbol": "PAYP",
+        "low": 14.21,
+        "high": 18.98,
+        "estimate": 15.953949,
+        "source": "yahoo"
+      }
+    ],
+    "016255101": [
+      {
+        "symbol": "ALGN",
+        "low": 142.24,
+        "high": 190.97,
+        "estimate": 165.501444
+      }
+    ],
+    "05605H100": [
+      {
+        "symbol": "BWXT",
+        "low": 133.21,
+        "high": 197.99,
+        "estimate": 160.857737
+      }
+    ],
+    "M7516K103": [
+      {
+        "symbol": "NVMI",
+        "low": 329.57,
+        "high": 523.96,
+        "estimate": 396.669754,
+        "source": "yahoo"
+      }
+    ],
+    "55616P104": [
+      {
+        "symbol": "M",
+        "low": 19.77,
+        "high": 26.585,
+        "estimate": 23.051521
+      }
+    ],
+    "02156V109": [
+      {
+        "symbol": "OKLO",
+        "low": 34.38,
+        "high": 56.34,
+        "estimate": 42.257622,
+        "source": "yahoo"
+      }
+    ],
+    "008073108": [
+      {
+        "symbol": "AVAV",
+        "low": 138.31,
+        "high": 207.83,
+        "estimate": 156.971746
+      }
+    ],
+    "34964C106": [
+      {
+        "symbol": "FBIN",
+        "low": 37.68,
+        "high": 55.15,
+        "estimate": 46.512971,
+        "source": "yahoo"
+      }
+    ],
+    "75734B100": [
+      {
+        "symbol": "RDDT",
+        "low": 135.222,
+        "high": 208.05,
+        "estimate": 163.452359,
+        "source": "yahoo"
+      }
+    ],
+    "023135106": [
+      {
+        "symbol": "AMZN",
+        "low": 226.16,
+        "high": 287.2,
+        "estimate": 254.70954,
+        "source": "yahoo"
+      }
+    ],
+    "81141R100": [
+      {
+        "symbol": "SE",
+        "low": 95.775,
+        "high": 131.94,
+        "estimate": 110.775916,
+        "source": "yahoo"
+      }
+    ],
+    "038222105": [
+      {
+        "symbol": "AMAT",
+        "low": 411.51,
+        "high": 693.78,
+        "estimate": 514.885861,
+        "source": "yahoo"
+      }
+    ],
+    "36828A101": [
+      {
+        "symbol": "GEV",
+        "low": 868.25,
+        "high": 1195.9399,
+        "estimate": 991.728751,
+        "source": "yahoo"
+      }
+    ],
+    "007903107": [
+      {
+        "symbol": "AMD",
+        "low": 424.03,
+        "high": 639,
+        "estimate": 516.679457,
+        "source": "yahoo"
+      }
+    ],
+    "N07059210": [
+      {
+        "symbol": "ASML",
+        "low": 1530.64,
+        "high": 1943,
+        "estimate": 1730.564006,
+        "source": "yahoo"
+      }
+    ],
+    "060505104": [
+      {
+        "symbol": "BAC",
+        "low": 54.39,
+        "high": 65.23,
+        "estimate": 60.66012,
+        "source": "yahoo"
+      }
+    ],
+    "14040H105": [
+      {
+        "symbol": "COF",
+        "low": 191.38,
+        "high": 228.14,
+        "estimate": 208.636669,
+        "source": "yahoo"
+      }
+    ],
+    "G7997R103": [
+      {
+        "symbol": "STX",
+        "low": 698.99,
+        "high": 1013.99,
+        "estimate": 849.608032,
+        "source": "yahoo"
+      }
+    ],
+    "22266T109": [
+      {
+        "symbol": "CPNG",
+        "low": 13.405,
+        "high": 19.53,
+        "estimate": 16.07203,
+        "source": "yahoo"
+      }
+    ],
+    "88023U101": [
+      {
+        "symbol": "SGI",
+        "low": 60.99,
+        "high": 79.19,
+        "estimate": 66.852485,
+        "source": "yahoo"
+      }
+    ],
+    "46269C102": [
+      {
+        "symbol": "IRDM",
+        "low": 44.21,
+        "high": 57.18,
+        "estimate": 48.651233,
+        "source": "yahoo"
+      }
+    ],
+    "46120E602": [
+      {
+        "symbol": "ISRG",
+        "low": 328.57,
+        "high": 443.84,
+        "estimate": 377.352722,
+        "source": "yahoo"
+      }
+    ],
+    "86384P109": [
+      {
+        "symbol": "STUB",
+        "low": 5.215,
+        "high": 14.02,
+        "estimate": 7.764819,
+        "source": "yahoo"
+      }
+    ],
+    "G0403H108": [
+      {
+        "symbol": "AON",
+        "low": 269.02,
+        "high": 382.34,
+        "estimate": 328.902256,
+        "source": "yahoo"
+      }
+    ],
+    "03674X106": [
+      {
+        "symbol": "AR",
+        "low": 32.58,
+        "high": 40.21,
+        "estimate": 35.839317,
+        "source": "yahoo"
+      }
+    ],
+    "04010E109": [
+      {
+        "symbol": "AGX",
+        "low": 354.78,
+        "high": 781.19,
+        "estimate": 494.483509,
+        "source": "yahoo"
+      }
+    ],
+    "038169207": [
+      {
+        "symbol": "APLD",
+        "low": 22.93,
+        "high": 37.42,
+        "estimate": 28.015236,
+        "source": "yahoo"
+      }
+    ],
+    "031100100": [
+      {
+        "symbol": "AME",
+        "low": 226.51,
+        "high": 261.16,
+        "estimate": 241.825583,
+        "source": "yahoo"
+      }
+    ],
+    "21874A106": [
+      {
+        "symbol": "CORZ",
+        "low": 15.61,
+        "high": 24.94,
+        "estimate": 19.683463,
+        "source": "yahoo"
+      }
+    ],
+    "83601L102": [
+      {
+        "symbol": "SHC",
+        "low": 16.83,
+        "high": 19.788,
+        "estimate": 18.398415,
+        "source": "yahoo"
+      }
+    ],
+    "G9572D103": [
+      {
+        "symbol": "BULL",
+        "low": 6.46,
+        "high": 10.19,
+        "estimate": 8.265325,
+        "source": "yahoo"
+      }
+    ],
+    "87151X101": [
+      {
+        "symbol": "SYM",
+        "low": 37.68,
+        "high": 48.24,
+        "estimate": 42.167712,
+        "source": "yahoo"
+      }
+    ],
+    "19247G107": [
+      {
+        "symbol": "COHR",
+        "low": 220.68,
+        "high": 391.37,
+        "estimate": 302.920682,
+        "source": "yahoo"
+      }
+    ],
+    "M87915274": [
+      {
+        "symbol": "TSEM",
+        "low": 185.07,
+        "high": 277.88,
+        "estimate": 227.691349,
+        "source": "yahoo"
+      }
+    ],
+    "075887109": [
+      {
+        "symbol": "BDX",
+        "low": 148.23,
+        "high": 193.07,
+        "estimate": 173.808866,
+        "source": "yahoo"
+      }
+    ],
+    "05368V106": [
+      {
+        "symbol": "AVNT",
+        "low": 34.95,
+        "high": 46.64,
+        "estimate": 40.813564,
+        "source": "yahoo"
+      }
+    ],
+    "40434L105": [
+      {
+        "symbol": "HPQ",
+        "low": 21.67,
+        "high": 36.23,
+        "estimate": 29.19118,
+        "source": "yahoo"
+      }
+    ],
+    "74624M102": [
+      {
+        "symbol": "P",
+        "low": 65.75,
+        "high": 133.315,
+        "estimate": 100.539731,
+        "source": "yahoo"
+      }
+    ],
+    "69404D108": [
+      {
+        "symbol": "PACB",
+        "low": 1.07,
+        "high": 2.46,
+        "estimate": 1.562015,
+        "source": "yahoo"
+      }
+    ]
+  }
+}

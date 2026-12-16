@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import snapshot from '@/data-generated/snapshots/latest.json';
+import market from '@/data-generated/market.json';
 import check from '@/data-generated/freshness.json';
 import { SharedMoves } from '@/components/consensus/SharedMoves';
 import { localizedPath, shortManagerName, translate, type Locale } from '@/lib/i18n/site';
@@ -65,7 +66,8 @@ export function HomePage({ locale }: { locale: Locale }) {
         <p className="mt-2 text-xs leading-5 text-muted-foreground">{translate(locale, 'home.caveat')}</p>
       </div>
 
-      <SharedMoves locale={locale} managers={managers} moves={moves} />
+      <SharedMoves locale={locale} managers={managers} moves={moves}
+        market={market.quarter === quarter ? market : undefined} />
 
       <details id="tracked-managers" className="group mt-6 scroll-mt-20 border-y border-stone-300">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-4 font-medium marker:content-none">
