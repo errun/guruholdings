@@ -6,8 +6,8 @@ import { ArrowDownRight, ArrowUpRight, ChevronDown, SlidersHorizontal } from 'lu
 import { localizedPath, translate, type Locale } from '@/lib/i18n/site';
 import { getViewFormatters } from '@/lib/sec13f-view';
 
-type Manager = { id: string; name: string; short: string };
-type Change = { id: string; action: string; delta: number };
+type Manager = { id: string; name: string; short: string; filed: string };
+type Change = { id: string; action: string; delta: number; previous: number };
 type Move = { id: string; name: string; code: string; changes: Change[] };
 type Side = 'increase' | 'decrease';
 const directions = ['increase', 'decrease'] as const;
@@ -15,6 +15,7 @@ const pageSize = 8;
 
 function sides(move: Move) {
   return {
+    flat: move.changes.filter(change => change.action === 'unchanged'),
     increase: move.changes.filter(change => change.action === 'increase' || change.action === 'new'),
     decrease: move.changes.filter(change => change.action === 'decrease' || change.action === 'exit'),
   };
@@ -28,9 +29,16 @@ export function SharedMoves({ locale, managers, moves }: {
   const [selected, setSelected] = useState<string[]>([]);
   const [view, setView] = useState<Side | 'all'>('all');
   const [limit, setLimit] = useState(pageSize);
-  const { changeName, formatSignedNumber } = getViewFormatters(locale);
+  const { changeName, formatSignedNumber, formatNumber, formatPercent } = getViewFormatters(locale);
   const names = new Map(managers.map(manager => [manager.id, manager.short]));
   const fullNames = new Map(managers.map(manager => [manager.id, manager.name]));
+  const filed = new Map(managers.map(manager => [manager.id, manager.filed]));
+  const sharesPct = (delta: number, previous: number) => {
+    if (!previous) return delta > 0 ? changeName('new') : '—';
+    const value = 100 * delta / previous;
+    if (value && Math.abs(value) < 0.01) return (value < 0 ? '−' : '+') + '<0.01%';
+    return value ? formatPercent(value) : '0%';
+  };
   const matches = (changes: Change[]) => changes.length >= 2 &&
     selected.every(id => changes.some(change => change.id === id));
 
@@ -88,60 +96,105 @@ export function SharedMoves({ locale, managers, moves }: {
           </div>
         </details>
       </div>
-      <div className="hidden grid-cols-[1fr_1.3fr_1.3fr_1rem] gap-5 px-4 py-3 text-xs font-medium text-slate-600 md:grid">
+      <p className="py-2 text-xs leading-5 text-muted-foreground">{translate(locale, 'home.rule')}</p>
+      <div className="hidden grid-cols-[1.2fr_1fr_0.9fr_1.7fr_1rem] gap-5 border-t border-stone-200 px-4 py-3 text-xs font-medium text-slate-600 lg:grid">
         <span>{translate(locale, 'common.company')}</span>
-        <span>{translate(locale, 'home.upLabel')}</span>
-        <span>{translate(locale, 'home.downLabel')}</span>
+        <span>{translate(locale, 'home.breadth')}</span>
+        <span>{translate(locale, 'home.impact')}</span>
+        <span>{translate(locale, 'common.managers')}</span>
       </div>
       <div className="divide-y divide-stone-200 border-b border-stone-300 bg-white">
-        {visible.slice(0, limit).map(({ move, groups, increase, decrease }) => (
-          <details key={move.id} data-consensus-company={move.id}
-            data-analytics-signal={view === 'decrease' || (view === 'all' && decrease > increase) ? 'shared_decrease' : 'shared_increase'}
-            data-analytics-entity={move.id} className="group">
-            <summary className="grid cursor-pointer list-none grid-cols-[1fr_1rem] items-start gap-x-3 gap-y-2 px-3 py-4 marker:content-none hover:bg-stone-50 group-open:bg-slate-50 md:grid-cols-[1fr_1.3fr_1.3fr_1rem] md:gap-5 md:px-4">
-              <span className="min-w-0">
-                <span className="block break-words text-[15px] font-semibold leading-5 text-slate-950">{move.name}</span>
-                <span className="mt-1 block font-mono text-xs text-muted-foreground">{move.code}</span>
-              </span>
-              {directions.map(side => {
-                const up = side === 'increase';
-                const Icon = up ? ArrowUpRight : ArrowDownRight;
-                const changes = groups[side];
-                return (
-                  <span key={side} className="col-span-2 flex items-start gap-2 empty:hidden md:col-span-1 md:empty:block">
-                    {changes.length > 0 && <>
-                      <span className={'flex min-w-10 shrink-0 items-center gap-0.5 font-mono font-semibold ' + (up ? 'text-emerald-700' : 'text-red-700')}>
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                        <span className="text-xs font-medium md:sr-only">{translate(locale, up ? 'change.increase' : 'change.decrease')}</span>
-                        {changes.length}
-                      </span>
-                      <span className="text-sm leading-6 text-slate-700">
-                        {changes.map((change, index) => (
-                          <span key={change.id}>
-                            {index > 0 && <span className="text-stone-400"> · </span>}
-                            <span title={fullNames.get(change.id)} className={selected.includes(change.id) ? 'font-semibold text-primary underline' : ''}>{names.get(change.id)}</span>
-                          </span>
-                        ))}
-                      </span>
-                    </>}
+        {visible.slice(0, limit).map(({ move, groups, increase, decrease }) => {
+          // Filtering selects companies, never a subset of their total holdings.
+          const up = groups.increase.length;
+          const down = groups.decrease.length;
+          const active = up + down;
+          const previous = move.changes.reduce((sum, c) => sum + c.previous, 0);
+          const net = move.changes.reduce((sum, c) => sum + c.delta, 0);
+          const mismatch = (up - down) * net < 0;
+          const p = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 })
+            .format(Math.max(up, down) / active);
+          const tone = (n: number) => n > 0 ? 'text-emerald-700' : n < 0 ? 'text-red-700' : 'text-slate-700';
+          return (
+            <details key={move.id} data-consensus-company={move.id}
+              data-analytics-signal={view === 'decrease' || (view === 'all' && decrease > increase) ? 'shared_decrease' : 'shared_increase'}
+              data-analytics-entity={move.id} className="group">
+              <summary className="grid cursor-pointer list-none grid-cols-[1.2fr_1fr_1rem] items-center gap-x-2 gap-y-3 px-3 py-4 marker:content-none hover:bg-stone-50 group-open:bg-slate-50 lg:grid-cols-[1.2fr_1fr_0.9fr_1.7fr_1rem] lg:gap-5 lg:px-4">
+                <span className="col-span-2 min-w-0 lg:col-span-1">
+                  <span className="block break-words text-[15px] font-semibold leading-5 text-slate-950">{move.name}</span>
+                  <span className="mt-1 block font-mono text-xs text-muted-foreground">{move.code}</span>
+                </span>
+                <span>
+                  <span data-direction className={'block font-semibold tabular-nums ' + tone(up - down)}>
+                    {up === down ? translate(locale, 'home.tie') : translate(locale, up > down ? 'home.rise' : 'home.fall', { p })}
                   </span>
-                );
-              })}
-              <ChevronDown className="col-start-2 row-start-1 h-4 w-4 text-slate-500 group-open:rotate-180 md:col-start-4" aria-hidden="true" />
-            </summary>
-            <div className="border-t border-stone-200 bg-slate-50 px-3 pb-3 pt-1 md:px-4">
-              <div className="mb-1 text-right text-xs text-muted-foreground">{translate(locale, 'common.shareChange')}</div>
-              {[...groups.increase, ...groups.decrease].map(change => (
-                <div key={change.id} className="grid grid-cols-[1fr_auto_auto] items-center gap-3 border-t border-slate-200 py-2 text-sm md:grid-cols-[1fr_10rem_10rem]">
-                  <Link prefetch={false} href={localizedPath(locale, '/live-13f/' + change.id)}
-                    className="text-primary underline underline-offset-4">{fullNames.get(change.id)}</Link>
-                  <span>{changeName(change.action)}</span>
-                  <span className="text-right font-mono text-xs sm:text-sm">{formatSignedNumber(change.delta)}</span>
+                  <span aria-hidden="true" className="my-1.5 flex h-1.5 w-full max-w-40 overflow-hidden rounded-full">
+                    <span className="bg-emerald-600" style={{ width: (up * 100 / active) + '%' }} />
+                    <span className="flex-1 bg-red-500" />
+                  </span>
+                  <span className="block text-xs leading-5 text-slate-600">
+                    {translate(locale, 'home.tally', { up, down, flat: groups.flat.length })}
+                  </span>
+                </span>
+                <span className="col-span-2 text-right lg:col-span-1 lg:text-left">
+                  <span className="block text-xs text-muted-foreground lg:hidden">{translate(locale, 'home.impact')}</span>
+                  <span data-net className={'block text-lg font-semibold tabular-nums ' + tone(net)}>{sharesPct(net, previous)}</span>
+                  {mismatch
+                    ? <span data-divergence className="inline-block rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-900">{translate(locale, 'home.mixed')}</span>
+                    : <span className="block font-mono text-xs text-slate-600">{formatSignedNumber(net)}</span>}
+                </span>
+                <span className="col-span-3 space-y-1 lg:col-span-1">
+                  {directions.map(side => {
+                    const positive = side === 'increase';
+                    const Icon = positive ? ArrowUpRight : ArrowDownRight;
+                    const changes = groups[side];
+                    if (!changes.length) return null;
+                    return (
+                      <span key={side} className="flex items-start gap-2 text-sm leading-5">
+                        <span className={'flex shrink-0 items-center gap-1 font-medium ' + tone(positive ? 1 : -1)}>
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                          {translate(locale, positive ? 'change.increase' : 'change.decrease')}
+                        </span>
+                        <span className="text-slate-700">
+                          {changes.map((change, index) => (
+                            <span key={change.id}>
+                              {index > 0 && <span className="text-stone-400"> · </span>}
+                              <span title={fullNames.get(change.id)} className={selected.includes(change.id) ? 'font-semibold text-primary underline' : ''}>{names.get(change.id)}</span>
+                            </span>
+                          ))}
+                        </span>
+                      </span>
+                    );
+                  })}
+                </span>
+                <ChevronDown className="col-start-3 row-start-1 h-4 w-4 text-slate-500 group-open:rotate-180 lg:col-start-5" aria-hidden="true" />
+              </summary>
+              <div className="border-t border-stone-200 bg-slate-50 px-3 pb-3 pt-2 lg:px-4">
+                <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-2 text-sm font-medium tabular-nums">
+                  <span>{translate(locale, 'home.totals')}　{formatNumber(previous)} → {formatNumber(previous + net)}</span>
+                  <span>{translate(locale, 'home.net')}　{formatSignedNumber(net)}</span>
                 </div>
-              ))}
-            </div>
-          </details>
-        ))}
+                <div className="hidden grid-cols-[minmax(0,1fr)_8rem_8rem_8rem_9rem] gap-3 pb-2 text-right text-xs text-muted-foreground md:grid">
+                  <span className="text-left">{translate(locale, 'common.managers')}</span>
+                  <span>{translate(locale, 'common.filingDate')}</span>
+                  <span />
+                  <span>{translate(locale, 'home.pct')}</span>
+                  <span>{translate(locale, 'common.shareChange')}</span>
+                </div>
+                {[...groups.increase, ...groups.decrease, ...groups.flat].map(change => (
+                  <div key={change.id} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-2 gap-y-1 border-t border-slate-200 py-2 text-right text-sm md:grid-cols-[minmax(0,1fr)_8rem_8rem_8rem_9rem] md:gap-3">
+                    <Link prefetch={false} href={localizedPath(locale, '/live-13f/' + change.id)}
+                      className="col-span-2 text-left text-primary underline underline-offset-4 md:col-span-1">{fullNames.get(change.id)}</Link>
+                    <time className="text-xs tabular-nums text-slate-600" dateTime={filed.get(change.id)}>{filed.get(change.id)}</time>
+                    <span className="text-left md:text-right">{changeName(change.action)}</span>
+                    <span data-relative className={'font-semibold tabular-nums ' + tone(change.delta)}>{change.previous ? sharesPct(change.delta, change.previous) : '—'}</span>
+                    <span className="font-mono text-xs sm:text-sm">{formatSignedNumber(change.delta)}</span>
+                  </div>
+                ))}
+              </div>
+            </details>
+          );
+        })}
       </div>
       {visible.length === 0 && (
         <p role="status" className="py-8 text-center text-sm text-muted-foreground">

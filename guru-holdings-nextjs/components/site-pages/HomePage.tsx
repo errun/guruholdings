@@ -5,7 +5,7 @@ import check from '@/data-generated/freshness.json';
 import { SharedMoves } from '@/components/consensus/SharedMoves';
 import { localizedPath, shortManagerName, translate, type Locale } from '@/lib/i18n/site';
 import { getViewFormatters } from '@/lib/sec13f-view';
-import { getDataFreshness } from '@/lib/update-cadence';
+import { filingCalendarUrl, getDataFreshness, nextFilingDeadline } from '@/lib/update-cadence';
 
 const { sharedIncrease, sharedDecrease, quarter } = snapshot.consensus;
 
@@ -15,21 +15,27 @@ const moves = Array.from(companies.values(), item => ({
   id: item.companyId,
   name: item.canonicalName || item.issuerName,
   code: item.canonicalTicker || 'CUSIP ' + (item.rawCusips.join(' / ') || item.cusip),
-  changes: item.managers
-    .filter(manager => manager.changeType !== 'unchanged')
-    .map(manager => ({
-      id: manager.managerId,
-      action: manager.changeType,
-      delta: manager.shareChange,
-    })),
+  changes: item.managers.map(manager => ({
+    id: manager.managerId,
+    action: manager.changeType,
+    delta: manager.shareChange,
+    previous: manager.previousShares,
+  })),
 }));
 
 export function HomePage({ locale }: { locale: Locale }) {
   const managers = snapshot.managers
     .filter(manager => manager.latestQuarter === quarter)
-    .map(manager => ({ id: manager.id, name: manager.displayName, short: shortManagerName(locale, manager) }));
+    .map(manager => ({
+      id: manager.id, name: manager.displayName, short: shortManagerName(locale, manager),
+      filed: manager.latestFiling.filingDate,
+    }));
   const { formatQuarter, formatDateTime } = getViewFormatters(locale);
-  const { checkedAt } = getDataFreshness(snapshot, check);
+  const { checkedAt, reportDate, filingStart, filingEnd } = getDataFreshness(snapshot, check);
+  const deadline = nextFilingDeadline(quarter);
+  const range = filingStart && filingEnd && filingEnd !== filingStart
+    ? filingStart + ' – ' + (filingEnd.startsWith(filingStart.slice(0, 4)) ? filingEnd.slice(5) : filingEnd)
+    : filingStart;
 
   return (
     <div className="shared-moves-home container pb-8 pt-6 sm:pt-10" data-testid="home-focus">
@@ -42,7 +48,21 @@ export function HomePage({ locale }: { locale: Locale }) {
         <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
           {translate(locale, 'home.boardTitle')}
         </h1>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">{translate(locale, 'home.boardRule')}</p>
+        <dl className="mt-4 flex flex-col gap-2 border-l-2 border-primary bg-white px-4 py-3 text-sm sm:flex-row sm:gap-10">
+          {([
+            ['home.asOf', reportDate], ['home.filed', range], ['home.next', deadline],
+          ] as const).map(([key, date]) => (
+            <div key={key} className="flex flex-wrap items-baseline justify-between gap-x-2 sm:block">
+              <dt className="text-xs text-muted-foreground">{translate(locale, key)}</dt>
+              <dd className="font-semibold tabular-nums sm:mt-1">
+                {key === 'home.next' && date
+                  ? <a href={filingCalendarUrl} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{date}</a>
+                  : date || translate(locale, 'home.unknown')}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-2 text-xs leading-5 text-muted-foreground">{translate(locale, 'home.caveat')}</p>
       </div>
 
       <SharedMoves locale={locale} managers={managers} moves={moves} />

@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getDataFreshness } from '../../lib/update-cadence';
+import { getDataFreshness, nextFilingDeadline } from '../../lib/update-cadence';
+
+test('next SEC deadline follows the reporting quarter, including holidays and year rollover', () => {
+  assert.equal(nextFilingDeadline('2026Q3'), '2027-02-16');
+  assert.equal(nextFilingDeadline('2026Q4'), '2027-05-17');
+  assert.equal(nextFilingDeadline('2027Q3'), '2028-02-14');
+  assert.equal(nextFilingDeadline('2028Q4'), null);
+  assert.equal(nextFilingDeadline('2026Q5'), null);
+});
 
 const snapshot = { latestQuarter: '2026Q2', generatedAt: '2026-11-02T16:45:03Z', dataFingerprint: 'verified-content',
   managers: [
