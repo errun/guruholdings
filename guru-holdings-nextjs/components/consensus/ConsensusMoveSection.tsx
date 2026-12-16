@@ -17,7 +17,6 @@ import {
   directionTextClass,
   getViewFormatters,
 } from '@/lib/sec13f-view';
-import { stockPath } from '@/lib/stock-routes';
 
 type Snapshot = typeof snapshot;
 export type ConsensusItem = Snapshot['consensus']['divergent'][number];
@@ -208,9 +207,9 @@ function ConsensusMoveCard({ item, direction, locale }: { item: ConsensusItem; d
       <div className="grid gap-4 border-b border-stone-100 p-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={localizedPath(locale, stockPath(item.companyId))} className="break-words text-base font-semibold text-slate-950 hover:text-primary hover:underline">
+            <h3 className="break-words text-base font-semibold text-slate-950">
               {title}
-            </Link>
+            </h3>
             {item.divergent && (
               <Badge variant="warning" className="rounded-sm">
                 {translate(locale, 'live.divergent')}

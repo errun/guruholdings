@@ -187,7 +187,7 @@ export function Live13FPage({
         <section className="mb-9" aria-labelledby="explorer-search-title">
           <div className="mb-4 flex items-center gap-2">
             <Search className="h-5 w-5 text-slate-700" aria-hidden="true" />
-            <h2 id="explorer-search-title" className="text-xl font-semibold text-slate-950">{translate(locale, 'search.title')}</h2>
+            <h2 id="explorer-search-title" className="scroll-mt-60 text-xl font-semibold text-slate-950 sm:scroll-mt-40">{translate(locale, 'search.title')}</h2>
           </div>
           <ExplorerSearch
             stocks={explorerData.stocks}

@@ -151,6 +151,15 @@ const en = {
   'home.companyHoldings': 'Company-level holdings',
   'home.companyHoldings.description': 'Raw CUSIP rows are preserved while the company view supports search and analysis.',
   'home.consensus.title': 'Shared position changes this quarter',
+  'home.coverage': '{{current}} of {{total}} managers included',
+  'home.boardTitle': 'Where managers moved together',
+  'home.boardRule': 'At least two managers added to or cut the same holding since last quarter. Select a row to see share changes.',
+  'home.pickManagers': 'Filter managers',
+  'home.pickHint': 'Select multiple managers to see where they all moved in the same direction. Other managers remain visible for comparison.',
+  'home.upLabel': 'Added or opened',
+  'home.downLabel': 'Reduced or exited',
+  'home.noMatches': 'No shared moves match these filters.',
+  'home.showMore': 'Show {{count}} more',
   'home.consensus.note': 'Alphabet / Google share classes are combined for analysis while both original CUSIPs remain visible in stock details and holdings tables.',
   'home.consensus.viewAll': 'View complete 13F signals',
   'home.consensus.viewAllIncrease': 'View all shared increases',
@@ -493,6 +502,15 @@ const zh: MessageDictionary = {
   'home.companyHoldings': '公司级持仓',
   'home.companyHoldings.description': '保留原始 CUSIP 行，公司级视图用于搜索和分析。',
   'home.consensus.title': '本季共同增减仓',
+  'home.coverage': '本季纳入 {{current}} / {{total}} 家机构',
+  'home.boardTitle': '机构共同调仓',
+  'home.boardRule': '与上季相比，至少两家机构同向调仓。按同向机构数排序，点开一行看各家股数变化。',
+  'home.pickManagers': '筛选机构',
+  'home.pickHint': '勾选多家时，只看它们都增持或都减持的股票。其他机构的操作也会保留，方便对照。',
+  'home.upLabel': '增持或新建仓',
+  'home.downLabel': '减持或清仓',
+  'home.noMatches': '当前筛选下没有共同调仓。',
+  'home.showMore': '再看 {{count}} 只',
   'home.consensus.note': 'Alphabet / Google 的不同股份类别会合并分析，两个原始 CUSIP 仍保留在股票详情和持仓表中。',
   'home.consensus.viewAll': '查看完整 13F 信号',
   'home.consensus.viewAllIncrease': '查看全部共同增持',
@@ -832,6 +850,15 @@ const ja: MessageDictionary = {
   'home.companyHoldings': '企業単位の保有',
   'home.companyHoldings.description': '元CUSIP行を保持し、企業単位の表示を検索と分析に利用します。',
   'home.consensus.title': '今四半期の共通する保有変化',
+  'home.coverage': '全{{total}}機関のうち{{current}}機関を集計',
+  'home.boardTitle': '複数の機関が同じ方向に動いた銘柄',
+  'home.boardRule': '前四半期から2機関以上が同じ方向に保有株数を変えた銘柄を機関数順に表示します。行を開くと株数の変化を確認できます。',
+  'home.pickManagers': '機関で絞り込む',
+  'home.pickHint': '選んだ機関がすべて同じ方向に動いた銘柄に絞り込みます。他の機関の動きも比較できます。',
+  'home.upLabel': '買い増し・新規取得',
+  'home.downLabel': '売り減らし・全売却',
+  'home.noMatches': '条件に一致する銘柄がありません。',
+  'home.showMore': 'さらに{{count}}銘柄を表示',
   'home.consensus.note': 'Alphabet / Googleの複数株式クラスは分析上統合し、元の2つのCUSIPは銘柄詳細と保有表に残します。',
   'home.consensus.viewAll': '13Fシグナルをすべて見る',
   'home.consensus.viewAllIncrease': '共同買い増しをすべて見る',
@@ -1171,6 +1198,15 @@ const ko: MessageDictionary = {
   'home.companyHoldings': '기업 단위 보유',
   'home.companyHoldings.description': '원본 CUSIP 행을 보존하고 기업 단위 보기를 검색과 분석에 사용합니다.',
   'home.consensus.title': '이번 분기 공통 보유 변동',
+  'home.coverage': '전체 {{total}}개 기관 중 {{current}}개 집계',
+  'home.boardTitle': '기관이 함께 매수하거나 매도한 종목',
+  'home.boardRule': '지난 분기 대비 두 곳 이상이 같은 방향으로 보유량을 조정한 종목을 기관 수 순으로 표시합니다. 행을 열어 주식 수 변화를 확인하세요.',
+  'home.pickManagers': '기관 필터',
+  'home.pickHint': '선택한 기관이 모두 같은 방향으로 움직인 종목만 표시합니다. 다른 기관의 변동도 함께 비교할 수 있습니다.',
+  'home.upLabel': '추가 매수 또는 신규 편입',
+  'home.downLabel': '일부 매도 또는 전량 매도',
+  'home.noMatches': '조건에 맞는 종목이 없습니다.',
+  'home.showMore': '{{count}}개 더 보기',
   'home.consensus.note': 'Alphabet / Google의 여러 주식 종류는 분석에서 통합하고, 두 원본 CUSIP은 종목 상세와 보유표에 유지합니다.',
   'home.consensus.viewAll': '전체 13F 시그널 보기',
   'home.consensus.viewAllIncrease': '공동 비중 확대 모두 보기',
@@ -1399,6 +1435,18 @@ export function isLocale(value: string): value is Locale {
 
 export function isLocalizedLocale(value: string): value is LocalizedLocale {
   return localizedLocales.includes(value as LocalizedLocale);
+}
+
+const chineseManagerNames: Record<string, string> = {
+  berkshire: '伯克希尔', himalaya: '喜马拉雅资本', bridgewater: '桥水',
+  tiger: '老虎环球', ark: '方舟投资', 'third-point': '第三点',
+  icahn: '伊坎资本', greenlight: '绿光资本', hhlr: '高瓴',
+  greenwoods: '景林', oaktree: '橡树资本', pershing: '潘兴广场',
+};
+
+export function shortManagerName(locale: Locale, manager: { id: string; displayName: string; aliases: string[] }) {
+  const shortName = manager.aliases[0] || manager.displayName;
+  return locale === 'zh' ? chineseManagerNames[manager.id] || shortName : shortName;
 }
 
 export function translate(

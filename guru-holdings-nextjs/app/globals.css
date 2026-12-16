@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The home board already shows the quarter and filter-aware counts. */
+body:has(.shared-moves-home) .header-summary {
+  display: none;
+}
+
 @layer base {
   :root {
     --background: 42 30% 97%;

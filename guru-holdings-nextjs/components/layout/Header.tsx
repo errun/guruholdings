@@ -35,13 +35,13 @@ export function Header({ locale }: { locale: Locale }) {
           <Link href={localizedPath(locale, '/')} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
             {translate(locale, 'nav.home')}
           </Link>
-          <Link href={localizedPath(locale, '/live-13f')} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <Link prefetch={false} href={localizedPath(locale, '/live-13f')} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
             {translate(locale, 'nav.data')}
           </Link>
           <LanguageSelector locale={locale} />
         </nav>
       </div>
-      <div className="border-t border-stone-200/80 bg-white/86">
+      <div className="header-summary border-t border-stone-200/80 bg-white/86">
         <div className="container flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 py-2 text-[11px] leading-5 text-muted-foreground sm:text-xs" data-testid="header-signal-summary">
           <HeaderSignalMetric
             direction="increase"
