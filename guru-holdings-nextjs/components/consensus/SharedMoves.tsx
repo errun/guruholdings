@@ -9,7 +9,7 @@ import { getViewFormatters } from '@/lib/sec13f-view';
 type Manager = { id: string; name: string; short: string; filed: string };
 type Change = { id: string; action: string; delta: number; previous: number };
 type Move = { id: string; name: string; code: string; changes: Change[] };
-type Side = 'increase' | 'decrease';
+type Category = 'increase' | 'decrease' | 'divergent';
 const directions = ['increase', 'decrease'] as const;
 const pageSize = 8;
 
@@ -27,7 +27,7 @@ export function SharedMoves({ locale, managers, moves }: {
   moves: Move[];
 }) {
   const [selected, setSelected] = useState<string[]>([]);
-  const [view, setView] = useState<Side | 'all'>('all');
+  const [view, setView] = useState<Category | 'all'>('all');
   const [limit, setLimit] = useState(pageSize);
   const { changeName, formatSignedNumber, formatNumber, formatPercent } = getViewFormatters(locale);
   const names = new Map(managers.map(manager => [manager.id, manager.short]));
@@ -42,19 +42,22 @@ export function SharedMoves({ locale, managers, moves }: {
   const matches = (changes: Change[]) => changes.length >= 2 &&
     selected.every(id => changes.some(change => change.id === id));
 
-  // Match every selected manager on the same side. Keep the other side visible for context.
+  // Selection narrows the stock universe, never the evidence used for classification.
   const results = moves.map(move => {
     const groups = sides(move);
-    const increase = matches(groups.increase) ? groups.increase.length : 0;
-    const decrease = matches(groups.decrease) ? groups.decrease.length : 0;
-    return { move, groups, increase, decrease, all: Math.max(increase, decrease) };
-  });
+    const up = groups.increase.length;
+    const down = groups.decrease.length;
+    const category: Category = up && down ? 'divergent' : up ? 'increase' : 'decrease';
+    const rank = Math.max(matches(groups.increase) ? up : 0, matches(groups.decrease) ? down : 0);
+    return { move, groups, category, rank };
+  }).filter(row => row.rank > 0).sort((a, b) => b.rank - a.rank);
   const filters = [
     { key: 'all', label: translate(locale, 'common.all') },
-    { key: 'increase', label: translate(locale, 'home.sharedIncrease') },
-    { key: 'decrease', label: translate(locale, 'home.sharedDecrease') },
+    { key: 'increase', label: translate(locale, 'home.onlyUp') },
+    { key: 'decrease', label: translate(locale, 'home.onlyDown') },
+    { key: 'divergent', label: translate(locale, 'home.split') },
   ] as const;
-  const visible = results.filter(row => row[view] > 0).sort((a, b) => b[view] - a[view]);
+  const visible = view === 'all' ? results : results.filter(row => row.category === view);
 
   function selectManagers(ids: string[]) {
     setSelected(ids);
@@ -64,12 +67,14 @@ export function SharedMoves({ locale, managers, moves }: {
   return (
     <section aria-label={translate(locale, 'home.consensus.title')} data-analytics-section="consensus">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-400">
-        <div className="flex max-w-full items-stretch gap-3 sm:gap-6">
+        <div className="grid w-full grid-cols-4 items-stretch gap-1 sm:flex sm:w-auto sm:gap-6">
           {filters.map(filter => (
             <button key={filter.key} type="button" aria-pressed={view === filter.key}
               onClick={() => { setView(filter.key); setLimit(pageSize); }}
-              className="border-b-[3px] border-transparent py-3 text-sm font-medium text-slate-600 hover:text-primary aria-pressed:border-primary aria-pressed:text-primary">
-              {filter.label} <span className="font-mono text-xs">{results.filter(row => row[filter.key]).length}</span>
+              className="border-b-[3px] border-transparent py-2 text-xs font-semibold sm:py-3 sm:text-sm text-slate-600 hover:text-primary aria-pressed:border-primary aria-pressed:text-primary">
+              {filter.label} <span className="mt-1 block font-mono text-sm sm:mt-0 sm:inline sm:text-xs">
+                {filter.key === 'all' ? results.length : results.filter(row => row.category === filter.key).length}
+              </span>
             </button>
           ))}
         </div>
@@ -104,7 +109,7 @@ export function SharedMoves({ locale, managers, moves }: {
         <span>{translate(locale, 'common.managers')}</span>
       </div>
       <div className="divide-y divide-stone-200 border-b border-stone-300 bg-white">
-        {visible.slice(0, limit).map(({ move, groups, increase, decrease }) => {
+        {visible.slice(0, limit).map(({ move, groups, category }) => {
           // Filtering selects companies, never a subset of their total holdings.
           const up = groups.increase.length;
           const down = groups.decrease.length;
@@ -117,12 +122,17 @@ export function SharedMoves({ locale, managers, moves }: {
           const tone = (n: number) => n > 0 ? 'text-emerald-700' : n < 0 ? 'text-red-700' : 'text-slate-700';
           return (
             <details key={move.id} data-consensus-company={move.id}
-              data-analytics-signal={view === 'decrease' || (view === 'all' && decrease > increase) ? 'shared_decrease' : 'shared_increase'}
+              data-consensus-category={category} data-analytics-signal={`shared_${category}`}
               data-analytics-entity={move.id} className="group">
               <summary className="grid cursor-pointer list-none grid-cols-[1.2fr_1fr_1rem] items-center gap-x-2 gap-y-3 px-3 py-4 marker:content-none hover:bg-stone-50 group-open:bg-slate-50 lg:grid-cols-[1.2fr_1fr_0.9fr_1.7fr_1rem] lg:gap-5 lg:px-4">
                 <span className="col-span-2 min-w-0 lg:col-span-1">
                   <span className="block break-words text-[15px] font-semibold leading-5 text-slate-950">{move.name}</span>
-                  <span className="mt-1 block font-mono text-xs text-muted-foreground">{move.code}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs text-muted-foreground">{move.code}</span>
+                    {category === 'divergent' && view === 'all' && (
+                      <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-900">{translate(locale, 'home.split')}</span>
+                    )}
+                  </span>
                 </span>
                 <span>
                   <span data-direction className={'block font-semibold tabular-nums ' + tone(up - down)}>
