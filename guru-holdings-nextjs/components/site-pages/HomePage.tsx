@@ -39,17 +39,10 @@ export function HomePage({ locale }: { locale: Locale }) {
     : filingStart;
 
   return (
-    <div className="shared-moves-home container pb-8 pt-6 sm:pt-10" data-testid="home-focus">
-      <div className="mb-5">
-        <p className="mb-2 font-mono text-xs font-medium tracking-wide text-primary">
-          {formatQuarter(quarter)} · SEC 13F · {translate(locale, 'home.coverage', {
-            current: managers.length, total: snapshot.managers.length,
-          })}
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-          {translate(locale, 'home.boardTitle')}
-        </h1>
-        <dl className="mt-4 flex flex-col gap-2 border-l-2 border-primary bg-white px-4 py-3 text-sm sm:flex-row sm:gap-10">
+    <div className="shared-moves-home container pb-8 pt-4 sm:pt-6" data-testid="home-focus">
+      <div className="mb-3">
+        <h1 className="sr-only">{translate(locale, 'home.boardTitle')}</h1>
+        <dl className="flex flex-col gap-2 border-l-2 border-primary bg-white px-4 py-3 text-sm sm:flex-row sm:gap-10">
           {([
             ['home.asOf', reportDate], ['home.filed', range], ['home.next', deadline],
           ] as const).map(([key, date]) => (
@@ -63,7 +56,6 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-xs leading-5 text-muted-foreground">{translate(locale, 'home.caveat')}</p>
       </div>
 
       <SharedMoves locale={locale} managers={managers} moves={moves}
